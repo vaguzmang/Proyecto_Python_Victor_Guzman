@@ -3,7 +3,7 @@ import os
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
 
-# Simplified helpers for JSON data
+
 def read_json(filename):
     path = os.path.join(DATA_DIR, filename)
     try:
@@ -17,7 +17,7 @@ def write_json(filename, data):
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-# Console helpers
+
 def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
 
