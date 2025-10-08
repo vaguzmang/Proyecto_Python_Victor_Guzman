@@ -1,0 +1,17 @@
+[
+  {
+    "username": "admin",
+    "password": "admin",
+    "role": "coordinator"
+  },
+  {
+    "username": "victordiaz",
+    "password": "victordiaz",
+    "role": "camper"
+  },
+  {
+    "username": "raulgomez",
+    "password": "raulgomez",
+    "role": "camper"
+  }
+]

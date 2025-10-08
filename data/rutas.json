@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "code": "R001",
+    "title": "Java",
+    "start": "2025-10-08",
+    "end": "2026-11-08",
+    "formal": "Java",
+    "databases": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "backend": "Express",
+    "curriculum": [
+      "Introducción a la algoritmia",
+      "PSeInt",
+      "Python",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "Java",
+      "MySQL",
+      "PostgreSQL",
+      "Express"
+    ]
+  },
+  {
+    "code": "R002",
+    "title": "C#",
+    "start": "2025-10-08",
+    "end": "2026-11-08",
+    "formal": "C#",
+    "databases": [
+      "MongoDB",
+      "MySQL"
+    ],
+    "backend": "Netcore",
+    "curriculum": [
+      "Introducción a la algoritmia",
+      "PSeInt",
+      "Python",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "C#",
+      "MongoDB",
+      "MySQL",
+      "Netcore"
+    ]
+  }
+]

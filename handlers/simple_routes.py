@@ -21,109 +21,84 @@ def list_routes():
     else:
         print('\nRutas:')
         for i, r in enumerate(items, 1):
-            print(f"{i}) {r.get('code')} - {r.get('title')} | Inicio: {r.get('start')} | Fin: {r.get('end')} | SGBD: {r.get('sgbd')} | Backend: {r.get('backend')}")
+            print(f"{i}) {r.get('code')} - {r.get('title')} | Inicio: {r.get('start')} | Fin: {r.get('end')} | Formal: {r.get('formal')} | Bases: {', '.join(r.get('databases', []))} | Backend: {r.get('backend')}")
 
 
 def add_route():
     data = read_json(FILE)
 
-    # Módulos fijos que TODOS los estudiantes verán
+    # Módulos fijos obligatorios
     fixed_fundamentals = ['Introducción a la algoritmia', 'PSeInt', 'Python']
     fixed_web = ['HTML', 'CSS', 'Bootstrap']
 
-    # Especializaciones disponibles (el coordinador elige UNA)
-    # Programación Formal: elegir lenguaje (Java, JavaScript, C#)
-    # Bases de datos: contenido fijo
-    # Backend: contenido fijo
-    especialistas = ['Programación Formal', 'Bases de datos', 'Backend']
-    print('\nSeleccione la especialización para la nueva ruta:')
-    for idx, esp in enumerate(especialistas, 1):
-        print(f"{idx}) {esp}")
-
+    # Selección de Programación Formal: elegir 1 de 3
+    formal_opts = ['Java', 'JavaScript', 'C#']
+    print('\nSeleccione Programación Formal (1 opción):')
+    for idx, opt in enumerate(formal_opts, 1):
+        print(f"{idx}) {opt}")
     while True:
         try:
             sel = int(input('Opción: ').strip())
-            if 1 <= sel <= len(especialistas):
-                especializacion = especialistas[sel - 1]
+            if 1 <= sel <= len(formal_opts):
+                formal = formal_opts[sel - 1]
                 break
             else:
                 print('Opción inválida.')
         except Exception:
             print('Entrada inválida.')
 
-    # Determinar título y contenido de la especialización
-    if especializacion == 'Programación Formal':
-        langs = ['Java', 'JavaScript', 'C#']
-        print('\nSeleccione lenguaje para Programación Formal:')
-        for idx, lang in enumerate(langs, 1):
-            print(f"{idx}) {lang}")
-        while True:
-            try:
-                lang_choice = int(input('Opción: ').strip())
-                if 1 <= lang_choice <= len(langs):
-                    title = langs[lang_choice - 1]
-                    spec_curriculum = [title]
+    # Selección de Bases de Datos: elegir 2 de 3
+    db_opts = ['MySQL', 'MongoDB', 'PostgreSQL']
+    print('\nSeleccione Bases de Datos (2 opciones, separadas por coma):')
+    for idx, opt in enumerate(db_opts, 1):
+        print(f"{idx}) {opt}")
+    while True:
+        try:
+            choices = input('Opciones (ej: 1,2): ').strip().split(',')
+            if len(choices) == 2:
+                dbs = [db_opts[int(c.strip()) - 1] for c in choices if 1 <= int(c.strip()) <= len(db_opts)]
+                if len(dbs) == 2:
                     break
-                else:
-                    print('Opción inválida.')
-            except Exception:
-                print('Entrada inválida.')
-    elif especializacion == 'Bases de datos':
-        title = 'Bases de datos'
-        spec_curriculum = ['MySQL', 'MongoDB', 'PostgreSQL']
-    else:  # Backend
-        title = 'Backend'
-        spec_curriculum = ['APIs y servicios', 'Autenticación y seguridad', 'Despliegue y CI/CD']
+            print('Seleccione exactamente 2 opciones válidas.')
+        except Exception:
+            print('Entrada inválida.')
 
-    # Curriculum final combina fundamentos + web + especialización
-    curriculum = fixed_fundamentals + fixed_web + spec_curriculum
+    # Selección de Backend: elegir 1 de 4
+    backend_opts = ['NodeJS', 'SpringBoot', 'Netcore', 'Express']
+    print('\nSeleccione Backend (1 opción):')
+    for idx, opt in enumerate(backend_opts, 1):
+        print(f"{idx}) {opt}")
+    while True:
+        try:
+            sel = int(input('Opción: ').strip())
+            if 1 <= sel <= len(backend_opts):
+                backend = backend_opts[sel - 1]
+                break
+            else:
+                print('Opción inválida.')
+        except Exception:
+            print('Entrada inválida.')
 
-    # No pedir código; generarlo automáticamente
+    # Curriculum final: obligatorios + elegidos
+    curriculum = fixed_fundamentals + fixed_web + [formal] + dbs + [backend]
+
+    # Código automático
     code = f"R{len(data) + 1:03d}"
 
-    # Selección de SGBD
-    sgbd_opt = ['MySQL', 'PostgreSQL', 'MongoDB']
-    print('\nSeleccione SGBD:')
-    for i, s in enumerate(sgbd_opt, 1):
-        print(f"{i}) {s}")
-    while True:
-        try:
-            s = int(input('Opción: ').strip())
-            if 1 <= s <= len(sgbd_opt):
-                sgbd = sgbd_opt[s - 1]
-                break
-            else:
-                print('Inválido')
-        except Exception:
-            print('Inválido')
+    # Título de la ruta (basado en formal)
+    title = formal
 
-    # Selección de Backend (opciones numéricas)
-    backend_opt = ['NodeJS', 'SpringBoot', 'Netcore', 'Express']
-    print('\nSeleccione Backend:')
-    for idx, bopt in enumerate(backend_opt, 1):
-        print(f"{idx}) {bopt}")
-    while True:
-        try:
-            b = int(input('Opción: ').strip())
-            if 1 <= b <= len(backend_opt):
-                backend = backend_opt[b - 1]
-                break
-            else:
-                print('Inválido')
-        except Exception:
-            print('Inválido')
-
-    # Fechas: inicio hoy, fin = inicio + 13 meses
+    # Fechas
     inicio = date.today()
     fin = _add_months(inicio, 13)
-    # El módulo Backend ya se añadió a la lista `curriculum` cuando procede
 
     nueva = {
         'code': code,
         'title': title,
         'start': inicio.isoformat(),
         'end': fin.isoformat(),
-        'sgbd': sgbd,
+        'formal': formal,
+        'databases': dbs,
         'backend': backend,
         'curriculum': curriculum
     }

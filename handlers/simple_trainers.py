@@ -1,4 +1,5 @@
 from utils import read_json, write_json, clear, pause
+from auth import create_user
 
 FILE = 'trainers.json'
 
@@ -17,9 +18,14 @@ def add_trainer():
     data = read_json(FILE)
     name = input('Nombre: ').strip()
     doc = input('Documento: ').strip()
-    data.append({'doc': doc, 'name': name, 'status': 'Activo'})
-    write_json(FILE, data)
-    print('\nTrainer agregado.')
+    username = name.lower().replace(' ', '')
+    password = username
+    if create_user(username, password, 'trainer'):
+        data.append({'doc': doc, 'name': name, 'status': 'Activo'})
+        write_json(FILE, data)
+        print(f'\nTrainer agregado. Usuario: {username}, Contraseña: {password}')
+    else:
+        print('\nError: Usuario ya existe.')
 
 
 def change_status():

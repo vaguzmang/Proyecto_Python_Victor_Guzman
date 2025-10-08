@@ -3,5 +3,25 @@
     "id": "1022325287",
     "name": "victor guzman",
     "age": "39"
+  },
+  {
+    "id": "1",
+    "name": "victor diaz",
+    "age": "25",
+    "username": "victordiaz",
+    "route": "R001",
+    "classroom": "Salon1",
+    "schedule": "mañana"
+  },
+  {
+    "id": "2",
+    "name": "raul gomez",
+    "age": "36",
+    "username": "raulgomez",
+    "status": "cursando",
+    "route": "R002",
+    "classroom": "Salon1",
+    "schedule": "mañana",
+    "logic_test_score": 80
   }
 ]

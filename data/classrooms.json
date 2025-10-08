@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Salon1",
+    "capacity": 33,
+    "schedules": {
+      "mañana": [
+        "1",
+        "2"
+      ],
+      "tarde": [],
+      "noche": []
+    }
+  },
+  {
+    "name": "Salon2",
+    "capacity": 33,
+    "schedules": {
+      "mañana": [],
+      "tarde": [],
+      "noche": []
+    }
+  },
+  {
+    "name": "Salon3",
+    "capacity": 33,
+    "schedules": {
+      "mañana": [],
+      "tarde": [],
+      "noche": []
+    }
+  }
+]

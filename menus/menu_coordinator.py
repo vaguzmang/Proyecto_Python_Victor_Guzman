@@ -4,6 +4,7 @@ from handlers.simple_trainers import trainers_menu
 from handlers.simple_routes import routes_menu
 from handlers.simple_enrolls import enrolls_menu
 from handlers.simple_grades import grades_menu
+from handlers.simple_reports import reports_menu
 
 
 def coordinator_menu():
@@ -15,6 +16,8 @@ def coordinator_menu():
         print('3) Gestionar Rutas')
         print('4) Gestionar Matrículas')
         print('5) Gestionar Notas')
+        print('6) Reportes')
+        print('7) Salir')
         print('0) Volver')
         op = input('\nElija: ').strip()
         if op == '1':
@@ -27,8 +30,13 @@ def coordinator_menu():
             enrolls_menu()
         elif op == '5':
             grades_menu()
+        elif op == '6':
+            reports_menu()
         elif op == '0':
             break
+        elif op == '7':
+            print('\nSaliendo...')
+            exit(0)
         else:
             print('\nOpción inválida.')
             pause()
