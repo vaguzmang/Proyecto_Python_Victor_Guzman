@@ -2,6 +2,25 @@
   {
     "doc": "1022325287",
     "name": "carlos rueda",
-    "status": "Incapacitado"
+    "status": "Incapacitado",
+    "route": "R001"
+  },
+  {
+    "doc": "2",
+    "name": "luis",
+    "status": "Activo",
+    "route": "java"
+  },
+  {
+    "doc": "3",
+    "name": "rafael",
+    "status": "Activo",
+    "route": "c#"
+  },
+  {
+    "doc": "5",
+    "name": "pablo",
+    "status": "Activo",
+    "route": "javascrip"
   }
 ]

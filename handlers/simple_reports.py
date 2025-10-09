@@ -49,6 +49,16 @@ def complete_report():
     list_trainers_report()
     list_classrooms_report()
 
+def testreport():
+    rutas = read_json('rutas.json')
+    salones = read_json('classrooms.json')
+    trainer = read_json('trainers.json')
+    print("-----REPORTE TRAINERS-----")
+    print(f"\nlas rutas registradas son {rutas} ")
+    print(f"\nLos trainers registrados son {trainer}")
+    print(f"Los salones registrados son {salones}")
+    
+
 
 def reports_menu():
     while True:

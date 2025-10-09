@@ -23,5 +23,38 @@
     "classroom": "Salon1",
     "schedule": "mañana",
     "logic_test_score": 80
+  },
+  {
+    "id": "6",
+    "name": "victor",
+    "age": "36",
+    "username": "victor",
+    "status": "cursando",
+    "route": "R001",
+    "classroom": "Salon1",
+    "schedule": "tarde",
+    "logic_test_score": 90
+  },
+  {
+    "id": "9",
+    "name": "david",
+    "age": "14",
+    "username": "david",
+    "status": "cursando",
+    "route": "R004",
+    "classroom": "Salon1",
+    "schedule": "noche",
+    "logic_test_score": 98
+  },
+  {
+    "id": "8",
+    "name": "julian",
+    "age": "26",
+    "username": "julian",
+    "status": "cursando",
+    "route": "R005",
+    "classroom": "Salon1",
+    "schedule": "tarde",
+    "logic_test_score": 78
   }
 ]

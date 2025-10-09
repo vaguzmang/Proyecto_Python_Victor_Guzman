@@ -2,6 +2,7 @@ from utils import read_json, write_json, clear, pause
 from auth import create_user
 
 FILE = 'trainers.json'
+CAMPERS_FILE = 'campers.json'
 
 
 def list_trainers():
@@ -18,10 +19,11 @@ def add_trainer():
     data = read_json(FILE)
     name = input('Nombre: ').strip()
     doc = input('Documento: ').strip()
+    route = input('Ruta asignada: ').strip()
     username = name.lower().replace(' ', '')
     password = username
     if create_user(username, password, 'trainer'):
-        data.append({'doc': doc, 'name': name, 'status': 'Activo'})
+        data.append({'doc': doc, 'name': name, 'status': 'Activo', 'route': route})
         write_json(FILE, data)
         print(f'\nTrainer agregado. Usuario: {username}, Contraseña: {password}')
     else:
@@ -46,6 +48,30 @@ def change_status():
             return
     print('\nTrainer no encontrado.')
 
+
+def get_trainer_by_username(username):
+    data = read_json(FILE)
+    for t in data:
+        if t.get('name', '').lower().replace(' ', '') == username:
+            return t
+    return None
+
+def quick_status(trainer):
+    route = trainer.get('route')
+    if not route:
+        print('\nNo tiene ruta asignada.')
+        return
+    campers = read_json(CAMPERS_FILE)
+    assigned = [c for c in campers if c.get('route') == route]
+    if not assigned:
+        print('\nNo hay campers asignados a esta ruta.')
+    else:
+        print(f'\nCampers asignados a la ruta {route}:')
+        for c in assigned:
+            status = c.get('status', 'Inscrito')
+            classroom = c.get('classroom', 'N/A')
+            route_c = c.get('route', 'N/A')
+            print(f"- {c.get('name')} (ID: {c.get('id')}) - Estado: {status} - Salon: {classroom} - Ruta: {route_c}")
 
 def trainers_menu():
     while True:

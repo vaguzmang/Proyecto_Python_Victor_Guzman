@@ -5,6 +5,8 @@ from handlers.simple_routes import routes_menu
 from handlers.simple_enrolls import enrolls_menu
 from handlers.simple_grades import grades_menu
 from handlers.simple_reports import reports_menu
+from handlers.simple_reports import testreport
+
 
 
 def coordinator_menu():

@@ -1,7 +1,7 @@
 from utils import clear, pause
+from handlers.simple_trainers import get_trainer_by_username, quick_status
 
-
-def trainer_menu():
+def trainer_menu(user):
     while True:
         clear()
         print('--- Menu Trainer ---')
@@ -10,7 +10,11 @@ def trainer_menu():
         print('0) Volver')
         op = input('\nElija: ').strip()
         if op == '1':
-            print('\nFuncionalidad de ver listados aún simple.')
+            trainer = get_trainer_by_username(user['username'])
+            if trainer:
+                quick_status(trainer)
+            else:
+                print('\nTrainer no encontrado.')
             pause()
         elif op == '0':
             break

@@ -13,5 +13,40 @@
     "username": "raulgomez",
     "password": "raulgomez",
     "role": "camper"
+  },
+  {
+    "username": "carlosrueda",
+    "password": "carlosrueda",
+    "role": "trainer"
+  },
+  {
+    "username": "luis",
+    "password": "luis",
+    "role": "trainer"
+  },
+  {
+    "username": "rafael",
+    "password": "rafael",
+    "role": "trainer"
+  },
+  {
+    "username": "pablo",
+    "password": "pablo",
+    "role": "trainer"
+  },
+  {
+    "username": "victor",
+    "password": "victor",
+    "role": "camper"
+  },
+  {
+    "username": "david",
+    "password": "david",
+    "role": "camper"
+  },
+  {
+    "username": "julian",
+    "password": "julian",
+    "role": "camper"
   }
 ]

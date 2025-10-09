@@ -46,5 +46,77 @@
       "MySQL",
       "Netcore"
     ]
+  },
+  {
+    "code": "R003",
+    "title": "C#",
+    "start": "2025-10-08",
+    "end": "2026-11-08",
+    "formal": "C#",
+    "databases": [
+      "MySQL",
+      "MongoDB"
+    ],
+    "backend": "SpringBoot",
+    "curriculum": [
+      "Introducción a la algoritmia",
+      "PSeInt",
+      "Python",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "C#",
+      "MySQL",
+      "MongoDB",
+      "SpringBoot"
+    ]
+  },
+  {
+    "code": "R004",
+    "title": "JavaScript",
+    "start": "2025-10-08",
+    "end": "2026-11-08",
+    "formal": "JavaScript",
+    "databases": [
+      "MySQL",
+      "MongoDB"
+    ],
+    "backend": "NodeJS",
+    "curriculum": [
+      "Introducción a la algoritmia",
+      "PSeInt",
+      "Python",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "JavaScript",
+      "MySQL",
+      "MongoDB",
+      "NodeJS"
+    ]
+  },
+  {
+    "code": "R005",
+    "title": "JavaScript",
+    "start": "2025-10-08",
+    "end": "2026-11-08",
+    "formal": "JavaScript",
+    "databases": [
+      "MongoDB",
+      "PostgreSQL"
+    ],
+    "backend": "Netcore",
+    "curriculum": [
+      "Introducción a la algoritmia",
+      "PSeInt",
+      "Python",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "JavaScript",
+      "MongoDB",
+      "PostgreSQL",
+      "Netcore"
+    ]
   }
 ]
